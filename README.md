@@ -71,14 +71,31 @@ The credit data includes fake PAN numbers in clear text **on purpose**. The Agen
 | `GET` | `/health` | Returns `{"status":"UP"}` |
 | `GET` | `/<agent>/.well-known/agent-card.json` | A2A agent card |
 | `POST` | `/<agent>` | A2A JSON-RPC, method `message/send` |
+| `GET` | `/dashboard` | Agent testing console (see below) |
+| `GET` | `/dashboard/api/info` | Runtime facts shown in the console header |
 
 The static copies in [`agent-cards/`](agent-cards) match the cards that were registered in the Agent Fabric network.
+
+## Testing console
+
+`/dashboard` is a browser console for demos: <https://deal-desk-agents.onrender.com/dashboard>.
+
+- **Agent Registry.** Lists the agents from `GET /`. Each agent shows *Online* only after its Agent Card loads and its JSON-RPC endpoint answers a probe. The probe sends an unsupported method, so no business logic runs.
+- **Agent Card viewer.** Fetches the live card and shows its fields, skills and raw JSON.
+- **Agent Playground.** Sends a real A2A `message/send` request, with a new JSON-RPC `id` and `messageId` each time. The **Business View** shows fields read from the agent's reply. The **Technical View** shows the exact request, the raw response, the HTTP status, the duration and envelope checks.
+- **Deal Desk Checks.** Calls the three agents in parallel, directly from the browser. This is *not* Agent Fabric orchestration.
+- **Execution History.** Kept in browser memory only, along with the session counters.
+
+The page calls the agents on the same origin, so no proxy is involved and no CORS setup is needed. A strict Content Security Policy is in place, and response text is never rendered as HTML. The Business View masks PANs the same way the Agent Fabric gateway does. The Technical View shows the raw response unmasked.
+
+Files: [`dashboard.js`](dashboard.js) (routes), [`public/dashboard/`](public/dashboard) (page, styles, app, and `dashboard-core.js` for protocol and parsing).
 
 ## Run locally
 
 ```bash
 npm install
-npm start          # http://localhost:3000
+npm start          # http://localhost:3000  (console: http://localhost:3000/dashboard)
+npm test           # node:test – A2A routes, agent cards, demo scenarios, dashboard
 ```
 
 Example request:

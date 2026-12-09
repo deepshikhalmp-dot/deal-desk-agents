@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sales Deal Desk – A2A Agent Testing Console</title>
+  <meta name="description" content="Live testing and monitoring console for the Deal Desk A2A agents.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l8.66 5v10L12 22l-8.66-5V7z' fill='%230b1426' stroke='%232dd4bf' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%232dd4bf'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/dashboard/dashboard.css">
+</head>
+<body>
+  <a class="skip-link" href="#playground">Skip to Agent Playground</a>
+
+  <!-- Section A: Header -->
+  <header class="app-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <span class="brand-mark" data-icon="logo" aria-hidden="true"></span>
+          <div>
+            <h1>Sales Deal Desk</h1>
+            <p class="subtitle">A2A Multi-Agent Testing &amp; Monitoring Console</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span id="overall-status" class="status-pill" data-state="checking"><span class="dot" aria-hidden="true"></span><span class="label">Checking agents…</span></span>
+          <button id="recheck-btn" class="btn btn-ghost" type="button"><span data-icon="refresh" aria-hidden="true"></span><span>Re-check</span></button>
+        </div>
+      </div>
+
+      <dl class="meta-strip">
+        <div class="meta-item"><dt>Environment</dt><dd id="meta-env">…</dd></div>
+        <div class="meta-item"><dt>Runtime</dt><dd id="meta-runtime">…</dd></div>
+        <div class="meta-item"><dt>Protocol</dt><dd id="meta-protocol">…</dd></div>
+        <div class="meta-item meta-wide"><dt>Service URL</dt><dd id="meta-url" class="mono">…</dd></div>
+        <div class="meta-item"><dt>Last checked</dt><dd id="meta-checked">…</dd></div>
+      </dl>
+
+      <div class="kpi-row" aria-label="Session counters">
+        <div class="kpi"><span class="kpi-label">Registered Agents</span><span class="kpi-value" id="kpi-agents">–</span><span class="kpi-sub" id="kpi-agents-sub">from service registry</span></div>
+        <div class="kpi"><span class="kpi-label">Successful Tests</span><span class="kpi-value" id="kpi-success">0</span><span class="kpi-sub">this session</span></div>
+        <div class="kpi"><span class="kpi-label">Failed Tests</span><span class="kpi-value" id="kpi-failed">0</span><span class="kpi-sub">this session</span></div>
+        <div class="kpi"><span class="kpi-label">Average Response Time</span><span class="kpi-value" id="kpi-avg">–</span><span class="kpi-sub" id="kpi-avg-sub">no successful calls yet</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="global-notice" class="notice" hidden></div>
+
+    <!-- Section B: Agent Registry -->
+    <section class="section" aria-labelledby="registry-title">
+      <div class="section-head">
+        <div>
+          <h2 id="registry-title">Agent Registry</h2>
+          <p class="section-desc">Agents discovered from the service registry. Status comes from a live Agent Card fetch and a JSON-RPC endpoint probe.</p>
+        </div>
+      </div>
+      <div id="agent-grid" class="agent-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- Sections C + D: Playground and Results -->
+    <div class="work-grid">
+      <section class="section panel" id="playground" aria-labelledby="playground-title">
+        <div class="panel-head">
+          <h2 id="playground-title">Agent Playground</h2>
+          <span class="tag">message/send</span>
+        </div>
+
+        <form id="playground-form" novalidate>
+          <label class="field-label" for="agent-select">Agent</label>
+          <select id="agent-select" class="input"></select>
+
+          <span class="field-label">Demo scenarios</span>
+          <div id="scenario-list" class="scenario-list"></div>
+
+          <div class="label-row">
+            <label class="field-label" for="prompt-input">Request</label>
+            <span id="char-count" class="char-count">0 / 1000</span>
+          </div>
+          <textarea id="prompt-input" class="input textarea" rows="4" maxlength="1000" placeholder="Ask the agent in natural language, e.g. Can ACME-Q4 get 20% discount?"></textarea>
+          <p id="prompt-error" class="field-error" role="alert" hidden></p>
+
+          <div class="run-row">
+            <button id="run-btn" class="btn btn-primary btn-lg" type="submit"><span data-icon="play" aria-hidden="true"></span><span class="btn-text">Run Agent</span></button>
+            <span class="hint">⌘/Ctrl + Enter</span>
+          </div>
+          <div id="run-progress" class="progress" hidden aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="run-progress-text">Sending A2A request…</span>
+          </div>
+        </form>
+      </section>
+
+      <section class="section panel" id="results" aria-labelledby="results-title">
+        <div class="panel-head">
+          <h2 id="results-title">Execution Results</h2>
+          <div class="tabs" role="tablist" aria-label="Result views">
+            <button class="tab" role="tab" id="tab-business" aria-controls="view-business" aria-selected="true" type="button">Business View</button>
+            <button class="tab" role="tab" id="tab-technical" aria-controls="view-technical" aria-selected="false" type="button" tabindex="-1">Technical View</button>
+          </div>
+        </div>
+        <div id="result-summary" class="result-summary" hidden></div>
+        <div id="view-business" class="view" role="tabpanel" aria-labelledby="tab-business"></div>
+        <div id="view-technical" class="view" role="tabpanel" aria-labelledby="tab-technical" hidden></div>
+      </section>
+    </div>
+
+    <!-- Run all three agents -->
+    <section class="section panel" aria-labelledby="checks-title">
+      <div class="panel-head">
+        <div>
+          <h2 id="checks-title">Deal Desk Checks</h2>
+          <p class="section-desc">Calls the Pricing, Credit and Contract agents in parallel, straight from this dashboard. This is a dashboard-level test of three agents, not MuleSoft Agent Fabric orchestration.</p>
+        </div>
+      </div>
+      <form id="checks-form" class="checks-form" novalidate>
+        <div class="checks-inputs">
+          <div>
+            <label class="field-label" for="checks-deal">Deal ID</label>
+            <input id="checks-deal" class="input mono" value="ACME-Q4" maxlength="20" autocomplete="off" spellcheck="false">
+          </div>
+          <div>
+            <label class="field-label" for="checks-discount">Discount %</label>
+            <input id="checks-discount" class="input" type="number" min="0" max="100" step="0.5" value="20">
+          </div>
+          <button id="checks-btn" class="btn btn-primary" type="submit"><span data-icon="bolt" aria-hidden="true"></span><span class="btn-text">Run Deal Desk Checks</span></button>
+        </div>
+        <p id="checks-error" class="field-error" role="alert" hidden></p>
+        <ol id="checks-prompts" class="checks-prompts"></ol>
+      </form>
+      <div id="checks-summary" class="checks-summary" hidden aria-live="polite"></div>
+      <div id="checks-results" class="checks-results"></div>
+    </section>
+
+    <!-- Section E: Execution History -->
+    <section class="section panel" aria-labelledby="history-title">
+      <div class="panel-head">
+        <div>
+          <h2 id="history-title">Execution History</h2>
+          <p class="section-desc">Kept in this browser tab only. Select a row to reopen its result.</p>
+        </div>
+        <button id="history-clear" class="btn btn-ghost" type="button">Clear</button>
+      </div>
+      <div class="table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr><th scope="col">Time</th><th scope="col">Agent</th><th scope="col">Prompt</th><th scope="col">Result</th><th scope="col" class="num">Duration</th><th scope="col">Request ID</th></tr>
+          </thead>
+          <tbody id="history-body"></tbody>
+        </table>
+        <p id="history-empty" class="empty">No requests yet. Run a scenario to start the log.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer container">
+    <span>Deal Desk mock agents · A2A 0.3.0 JSON-RPC · Same-origin calls; history stays in this browser tab</span>
+    <span id="footer-build"></span>
+  </footer>
+
+  <!-- Agent Card viewer (side panel) -->
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="card-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow">Agent Card</span>
+        <h2 id="drawer-title">…</h2>
+      </div>
+      <button id="drawer-close" class="icon-btn" type="button" aria-label="Close"><span data-icon="close" aria-hidden="true"></span></button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <script src="/dashboard/dashboard-core.js"></script>
+  <script src="/dashboard/app.js"></script>
+</body>
+</html>

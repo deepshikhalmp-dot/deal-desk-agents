@@ -1,6 +1,7 @@
 // Deal Desk mock agents – one server, three A2A agents
 const express = require("express");
 const { mountAgent, buildError } = require("./a2a.js");
+const { mountDashboard } = require("./dashboard.js");
 
 const agents = [
   require("./pricing-agent.js"),
@@ -14,6 +15,9 @@ app.use(express.json());        // turn incoming JSON into a JavaScript object
 
 // Plug each agent in: GET <path>/.well-known/agent-card.json  +  POST <path>
 agents.forEach(agent => mountAgent(app, agent));
+
+// Testing console: GET /dashboard (static page that calls the agents above)
+mountDashboard(app);
 
 // Home page: list of agents and their card URLs (handy for demos and the Registry)
 app.get("/", (req, res) => {
@@ -40,8 +44,14 @@ app.use((err, req, res, next) => {
   );
 });
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Deal Desk agents running on http://localhost:${PORT}`);
-  agents.forEach(a => console.log(`  • ${a.name.padEnd(15)} → http://localhost:${PORT}${a.path}`));
-});
+// Start listening only when run directly (`npm start`); tests require() the app instead
+if (require.main === module) {
+  const PORT = process.env.PORT || 3000;
+  app.listen(PORT, () => {
+    console.log(`Deal Desk agents running on http://localhost:${PORT}`);
+    agents.forEach(a => console.log(`  • ${a.name.padEnd(15)} → http://localhost:${PORT}${a.path}`));
+    console.log(`  • ${"Dashboard".padEnd(15)} → http://localhost:${PORT}/dashboard`);
+  });
+}
+
+module.exports = app;
