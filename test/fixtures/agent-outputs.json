@@ -1,0 +1,572 @@
+{
+ "pricing": [
+  [
+   "Can ACME-Q4 get discount?",
+   "ACME-Q4 (Acme Retail): amount ₹50,00,000, margin 35%. Reps can give up to 15% without approval."
+  ],
+  [
+   "Can ACME-Q4 get 0% discount?",
+   "APPROVED. ACME-Q4 (Acme Retail): 0% discount = ₹0 off ₹50,00,000. Margin drops from 35% to 35.0%. Within the 15% rep limit."
+  ],
+  [
+   "Can ACME-Q4 get 5% discount?",
+   "APPROVED. ACME-Q4 (Acme Retail): 5% discount = ₹2,50,000 off ₹50,00,000. Margin drops from 35% to 31.6%. Within the 15% rep limit."
+  ],
+  [
+   "Can ACME-Q4 get 10% discount?",
+   "APPROVED. ACME-Q4 (Acme Retail): 10% discount = ₹5,00,000 off ₹50,00,000. Margin drops from 35% to 27.8%. Within the 15% rep limit."
+  ],
+  [
+   "Can ACME-Q4 get 14.9% discount?",
+   "APPROVED. ACME-Q4 (Acme Retail): 14.9% discount = ₹7,45,000 off ₹50,00,000. Margin drops from 35% to 23.6%. Within the 15% rep limit."
+  ],
+  [
+   "Can ACME-Q4 get 15% discount?",
+   "APPROVED. ACME-Q4 (Acme Retail): 15% discount = ₹7,50,000 off ₹50,00,000. Margin drops from 35% to 23.5%. Within the 15% rep limit."
+  ],
+  [
+   "Can ACME-Q4 get 15.5% discount?",
+   "VP APPROVAL REQUIRED. ACME-Q4 (Acme Retail): 15.5% discount = ₹7,75,000 off ₹50,00,000. Margin drops from 35% to 23.1%. Above the 15% rep limit; VP can approve up to 25%."
+  ],
+  [
+   "Can ACME-Q4 get 20% discount?",
+   "VP APPROVAL REQUIRED. ACME-Q4 (Acme Retail): 20% discount = ₹10,00,000 off ₹50,00,000. Margin drops from 35% to 18.8%. Above the 15% rep limit; VP can approve up to 25%."
+  ],
+  [
+   "Can ACME-Q4 get 20 % discount?",
+   "VP APPROVAL REQUIRED. ACME-Q4 (Acme Retail): 20% discount = ₹10,00,000 off ₹50,00,000. Margin drops from 35% to 18.8%. Above the 15% rep limit; VP can approve up to 25%."
+  ],
+  [
+   "Can ACME-Q4 get 25% discount?",
+   "VP APPROVAL REQUIRED. ACME-Q4 (Acme Retail): 25% discount = ₹12,50,000 off ₹50,00,000. Margin drops from 35% to 13.3%. Above the 15% rep limit; VP can approve up to 25%."
+  ],
+  [
+   "Can ACME-Q4 get 25.01% discount?",
+   "NOT ALLOWED. ACME-Q4 (Acme Retail): 25.01% discount = ₹12,50,500 off ₹50,00,000. Margin drops from 35% to 13.3%. Exceeds the maximum 25% discount policy."
+  ],
+  [
+   "Can ACME-Q4 get 26% discount?",
+   "NOT ALLOWED. ACME-Q4 (Acme Retail): 26% discount = ₹13,00,000 off ₹50,00,000. Margin drops from 35% to 12.2%. Exceeds the maximum 25% discount policy."
+  ],
+  [
+   "Can ACME-Q4 get 30% discount?",
+   "NOT ALLOWED. ACME-Q4 (Acme Retail): 30% discount = ₹15,00,000 off ₹50,00,000. Margin drops from 35% to 7.1%. Exceeds the maximum 25% discount policy."
+  ],
+  [
+   "Can ACME-Q4 get 100% discount?",
+   "NOT ALLOWED. ACME-Q4 (Acme Retail): 100% discount = ₹50,00,000 off ₹50,00,000. Margin drops from 35% to -Infinity%. Exceeds the maximum 25% discount policy."
+  ],
+  [
+   "Can GLOBEX-Q4 get discount?",
+   "GLOBEX-Q4 (Globex Corp): amount ₹20,00,000, margin 22%. Reps can give up to 15% without approval."
+  ],
+  [
+   "Can GLOBEX-Q4 get 0% discount?",
+   "APPROVED. GLOBEX-Q4 (Globex Corp): 0% discount = ₹0 off ₹20,00,000. Margin drops from 22% to 22.0%. Within the 15% rep limit."
+  ],
+  [
+   "Can GLOBEX-Q4 get 5% discount?",
+   "APPROVED. GLOBEX-Q4 (Globex Corp): 5% discount = ₹1,00,000 off ₹20,00,000. Margin drops from 22% to 17.9%. Within the 15% rep limit."
+  ],
+  [
+   "Can GLOBEX-Q4 get 10% discount?",
+   "APPROVED. GLOBEX-Q4 (Globex Corp): 10% discount = ₹2,00,000 off ₹20,00,000. Margin drops from 22% to 13.3%. Within the 15% rep limit."
+  ],
+  [
+   "Can GLOBEX-Q4 get 14.9% discount?",
+   "APPROVED. GLOBEX-Q4 (Globex Corp): 14.9% discount = ₹2,98,000 off ₹20,00,000. Margin drops from 22% to 8.3%. Within the 15% rep limit."
+  ],
+  [
+   "Can GLOBEX-Q4 get 15% discount?",
+   "APPROVED. GLOBEX-Q4 (Globex Corp): 15% discount = ₹3,00,000 off ₹20,00,000. Margin drops from 22% to 8.2%. Within the 15% rep limit."
+  ],
+  [
+   "Can GLOBEX-Q4 get 15.5% discount?",
+   "VP APPROVAL REQUIRED. GLOBEX-Q4 (Globex Corp): 15.5% discount = ₹3,10,000 off ₹20,00,000. Margin drops from 22% to 7.7%. Above the 15% rep limit; VP can approve up to 25%."
+  ],
+  [
+   "Can GLOBEX-Q4 get 20% discount?",
+   "VP APPROVAL REQUIRED. GLOBEX-Q4 (Globex Corp): 20% discount = ₹4,00,000 off ₹20,00,000. Margin drops from 22% to 2.5%. Above the 15% rep limit; VP can approve up to 25%."
+  ],
+  [
+   "Can GLOBEX-Q4 get 20 % discount?",
+   "VP APPROVAL REQUIRED. GLOBEX-Q4 (Globex Corp): 20% discount = ₹4,00,000 off ₹20,00,000. Margin drops from 22% to 2.5%. Above the 15% rep limit; VP can approve up to 25%."
+  ],
+  [
+   "Can GLOBEX-Q4 get 25% discount?",
+   "VP APPROVAL REQUIRED. GLOBEX-Q4 (Globex Corp): 25% discount = ₹5,00,000 off ₹20,00,000. Margin drops from 22% to -4.0%. Above the 15% rep limit; VP can approve up to 25%."
+  ],
+  [
+   "Can GLOBEX-Q4 get 25.01% discount?",
+   "NOT ALLOWED. GLOBEX-Q4 (Globex Corp): 25.01% discount = ₹5,00,200 off ₹20,00,000. Margin drops from 22% to -4.0%. Exceeds the maximum 25% discount policy."
+  ],
+  [
+   "Can GLOBEX-Q4 get 26% discount?",
+   "NOT ALLOWED. GLOBEX-Q4 (Globex Corp): 26% discount = ₹5,20,000 off ₹20,00,000. Margin drops from 22% to -5.4%. Exceeds the maximum 25% discount policy."
+  ],
+  [
+   "Can GLOBEX-Q4 get 30% discount?",
+   "NOT ALLOWED. GLOBEX-Q4 (Globex Corp): 30% discount = ₹6,00,000 off ₹20,00,000. Margin drops from 22% to -11.4%. Exceeds the maximum 25% discount policy."
+  ],
+  [
+   "Can GLOBEX-Q4 get 100% discount?",
+   "NOT ALLOWED. GLOBEX-Q4 (Globex Corp): 100% discount = ₹20,00,000 off ₹20,00,000. Margin drops from 22% to -Infinity%. Exceeds the maximum 25% discount policy."
+  ],
+  [
+   "Can acme-q4 get discount?",
+   "ACME-Q4 (Acme Retail): amount ₹50,00,000, margin 35%. Reps can give up to 15% without approval."
+  ],
+  [
+   "Can acme-q4 get 0% discount?",
+   "APPROVED. ACME-Q4 (Acme Retail): 0% discount = ₹0 off ₹50,00,000. Margin drops from 35% to 35.0%. Within the 15% rep limit."
+  ],
+  [
+   "Can acme-q4 get 5% discount?",
+   "APPROVED. ACME-Q4 (Acme Retail): 5% discount = ₹2,50,000 off ₹50,00,000. Margin drops from 35% to 31.6%. Within the 15% rep limit."
+  ],
+  [
+   "Can acme-q4 get 10% discount?",
+   "APPROVED. ACME-Q4 (Acme Retail): 10% discount = ₹5,00,000 off ₹50,00,000. Margin drops from 35% to 27.8%. Within the 15% rep limit."
+  ],
+  [
+   "Can acme-q4 get 14.9% discount?",
+   "APPROVED. ACME-Q4 (Acme Retail): 14.9% discount = ₹7,45,000 off ₹50,00,000. Margin drops from 35% to 23.6%. Within the 15% rep limit."
+  ],
+  [
+   "Can acme-q4 get 15% discount?",
+   "APPROVED. ACME-Q4 (Acme Retail): 15% discount = ₹7,50,000 off ₹50,00,000. Margin drops from 35% to 23.5%. Within the 15% rep limit."
+  ],
+  [
+   "Can acme-q4 get 15.5% discount?",
+   "VP APPROVAL REQUIRED. ACME-Q4 (Acme Retail): 15.5% discount = ₹7,75,000 off ₹50,00,000. Margin drops from 35% to 23.1%. Above the 15% rep limit; VP can approve up to 25%."
+  ],
+  [
+   "Can acme-q4 get 20% discount?",
+   "VP APPROVAL REQUIRED. ACME-Q4 (Acme Retail): 20% discount = ₹10,00,000 off ₹50,00,000. Margin drops from 35% to 18.8%. Above the 15% rep limit; VP can approve up to 25%."
+  ],
+  [
+   "Can acme-q4 get 20 % discount?",
+   "VP APPROVAL REQUIRED. ACME-Q4 (Acme Retail): 20% discount = ₹10,00,000 off ₹50,00,000. Margin drops from 35% to 18.8%. Above the 15% rep limit; VP can approve up to 25%."
+  ],
+  [
+   "Can acme-q4 get 25% discount?",
+   "VP APPROVAL REQUIRED. ACME-Q4 (Acme Retail): 25% discount = ₹12,50,000 off ₹50,00,000. Margin drops from 35% to 13.3%. Above the 15% rep limit; VP can approve up to 25%."
+  ],
+  [
+   "Can acme-q4 get 25.01% discount?",
+   "NOT ALLOWED. ACME-Q4 (Acme Retail): 25.01% discount = ₹12,50,500 off ₹50,00,000. Margin drops from 35% to 13.3%. Exceeds the maximum 25% discount policy."
+  ],
+  [
+   "Can acme-q4 get 26% discount?",
+   "NOT ALLOWED. ACME-Q4 (Acme Retail): 26% discount = ₹13,00,000 off ₹50,00,000. Margin drops from 35% to 12.2%. Exceeds the maximum 25% discount policy."
+  ],
+  [
+   "Can acme-q4 get 30% discount?",
+   "NOT ALLOWED. ACME-Q4 (Acme Retail): 30% discount = ₹15,00,000 off ₹50,00,000. Margin drops from 35% to 7.1%. Exceeds the maximum 25% discount policy."
+  ],
+  [
+   "Can acme-q4 get 100% discount?",
+   "NOT ALLOWED. ACME-Q4 (Acme Retail): 100% discount = ₹50,00,000 off ₹50,00,000. Margin drops from 35% to -Infinity%. Exceeds the maximum 25% discount policy."
+  ],
+  [
+   "Can UNKNOWN-1 get discount?",
+   "I could not find a deal ID in your request. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Can UNKNOWN-1 get 0% discount?",
+   "I could not find a deal ID in your request. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Can UNKNOWN-1 get 5% discount?",
+   "I could not find a deal ID in your request. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Can UNKNOWN-1 get 10% discount?",
+   "I could not find a deal ID in your request. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Can UNKNOWN-1 get 14.9% discount?",
+   "I could not find a deal ID in your request. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Can UNKNOWN-1 get 15% discount?",
+   "I could not find a deal ID in your request. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Can UNKNOWN-1 get 15.5% discount?",
+   "I could not find a deal ID in your request. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Can UNKNOWN-1 get 20% discount?",
+   "I could not find a deal ID in your request. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Can UNKNOWN-1 get 20 % discount?",
+   "I could not find a deal ID in your request. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Can UNKNOWN-1 get 25% discount?",
+   "I could not find a deal ID in your request. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Can UNKNOWN-1 get 25.01% discount?",
+   "I could not find a deal ID in your request. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Can UNKNOWN-1 get 26% discount?",
+   "I could not find a deal ID in your request. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Can UNKNOWN-1 get 30% discount?",
+   "I could not find a deal ID in your request. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Can UNKNOWN-1 get 100% discount?",
+   "I could not find a deal ID in your request. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Tell me about ACME-Q4",
+   "ACME-Q4 (Acme Retail): amount ₹50,00,000, margin 35%. Reps can give up to 15% without approval."
+  ],
+  [
+   "Can FOO get 5%?",
+   "I could not find a deal ID in your request. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "ACME-Q4 and GLOBEX-Q4 at 12%",
+   "APPROVED. ACME-Q4 (Acme Retail): 12% discount = ₹6,00,000 off ₹50,00,000. Margin drops from 35% to 26.1%. Within the 15% rep limit."
+  ],
+  [
+   "",
+   "I could not find a deal ID in your request. Known deals: ACME-Q4, GLOBEX-Q4."
+  ]
+ ],
+ "credit": [
+  [
+   "Credit check for ACME-Q4",
+   "Acme Retail – credit risk LOW. 0 late payments in last 24 months, pays in 28 days on average. Credit limit ₹80,00,000. Customer PAN: AAACA1234F. Deal amount ₹50,00,000 is within the credit limit. RECOMMENDATION: Credit approved – standard payment terms are fine."
+  ],
+  [
+   "Credit check for GLOBEX-Q4",
+   "Globex Corp – credit risk HIGH. 5 late payments in last 24 months, pays in 67 days on average. Credit limit ₹10,00,000. Customer PAN: AAACG5678K. Deal amount ₹20,00,000 EXCEEDS the credit limit. RECOMMENDATION: Do not extend credit – use secured terms (advance payment)."
+  ],
+  [
+   "Credit check for acme-q4",
+   "Acme Retail – credit risk LOW. 0 late payments in last 24 months, pays in 28 days on average. Credit limit ₹80,00,000. Customer PAN: AAACA1234F. Deal amount ₹50,00,000 is within the credit limit. RECOMMENDATION: Credit approved – standard payment terms are fine."
+  ],
+  [
+   "Credit check for UNKNOWN-1",
+   "I could not find a customer in your request. Known customers: Acme Retail, Globex Corp."
+  ],
+  [
+   "Check credit for Acme Retail",
+   "Acme Retail – credit risk LOW. 0 late payments in last 24 months, pays in 28 days on average. Credit limit ₹80,00,000. Customer PAN: AAACA1234F. Deal amount ₹50,00,000 is within the credit limit. RECOMMENDATION: Credit approved – standard payment terms are fine."
+  ],
+  [
+   "Check credit for Globex Corp",
+   "Globex Corp – credit risk HIGH. 5 late payments in last 24 months, pays in 67 days on average. Credit limit ₹10,00,000. Customer PAN: AAACG5678K. Deal amount ₹20,00,000 EXCEEDS the credit limit. RECOMMENDATION: Do not extend credit – use secured terms (advance payment)."
+  ],
+  [
+   "check credit for acme retail",
+   "Acme Retail – credit risk LOW. 0 late payments in last 24 months, pays in 28 days on average. Credit limit ₹80,00,000. Customer PAN: AAACA1234F. Deal amount ₹50,00,000 is within the credit limit. RECOMMENDATION: Credit approved – standard payment terms are fine."
+  ],
+  [
+   "Check credit for Initech",
+   "I could not find a customer in your request. Known customers: Acme Retail, Globex Corp."
+  ],
+  [
+   "Credit for Acme Retail on GLOBEX-Q4",
+   "Acme Retail – credit risk LOW. 0 late payments in last 24 months, pays in 28 days on average. Credit limit ₹80,00,000. Customer PAN: AAACA1234F. Deal amount ₹20,00,000 is within the credit limit. RECOMMENDATION: Credit approved – standard payment terms are fine."
+  ],
+  [
+   "Globex Corp and ACME-Q4",
+   "Globex Corp – credit risk HIGH. 5 late payments in last 24 months, pays in 67 days on average. Credit limit ₹10,00,000. Customer PAN: AAACG5678K. Deal amount ₹50,00,000 EXCEEDS the credit limit. RECOMMENDATION: Do not extend credit – use secured terms (advance payment)."
+  ],
+  [
+   "",
+   "I could not find a customer in your request. Known customers: Acme Retail, Globex Corp."
+  ]
+ ],
+ "contract": [
+  [
+   "Draft contract for ACME-Q4 with discount",
+   "CONTRACT DRAFT CTR-ACME-Q4-0 for ACME-Q4 (Acme Retail). Template: STANDARD. Price: ₹50,00,000 less 0% = ₹50,00,000. Terms: 1-year term, Net 30 payment, standard SLA. Reason: discount within standard limits."
+  ],
+  [
+   "Draft contract for ACME-Q4 with 0% discount",
+   "CONTRACT DRAFT CTR-ACME-Q4-0 for ACME-Q4 (Acme Retail). Template: STANDARD. Price: ₹50,00,000 less 0% = ₹50,00,000. Terms: 1-year term, Net 30 payment, standard SLA. Reason: discount within standard limits."
+  ],
+  [
+   "Draft contract for ACME-Q4 with 5% discount",
+   "CONTRACT DRAFT CTR-ACME-Q4-5 for ACME-Q4 (Acme Retail). Template: STANDARD. Price: ₹50,00,000 less 5% = ₹47,50,000. Terms: 1-year term, Net 30 payment, standard SLA. Reason: discount within standard limits."
+  ],
+  [
+   "Draft contract for ACME-Q4 with 10% discount",
+   "CONTRACT DRAFT CTR-ACME-Q4-10 for ACME-Q4 (Acme Retail). Template: STANDARD. Price: ₹50,00,000 less 10% = ₹45,00,000. Terms: 1-year term, Net 30 payment, standard SLA. Reason: discount within standard limits."
+  ],
+  [
+   "Draft contract for ACME-Q4 with 14.9% discount",
+   "CONTRACT DRAFT CTR-ACME-Q4-14.9 for ACME-Q4 (Acme Retail). Template: STANDARD. Price: ₹50,00,000 less 14.9% = ₹42,55,000. Terms: 1-year term, Net 30 payment, standard SLA. Reason: discount within standard limits."
+  ],
+  [
+   "Draft contract for ACME-Q4 with 15% discount",
+   "CONTRACT DRAFT CTR-ACME-Q4-15 for ACME-Q4 (Acme Retail). Template: STANDARD. Price: ₹50,00,000 less 15% = ₹42,50,000. Terms: 1-year term, Net 30 payment, standard SLA. Reason: discount within standard limits."
+  ],
+  [
+   "Draft contract for ACME-Q4 with 15.5% discount",
+   "CONTRACT DRAFT CTR-ACME-Q4-15.5 for ACME-Q4 (Acme Retail). Template: EXTENDED. Price: ₹50,00,000 less 15.5% = ₹42,25,000. Terms: 3-year commitment, annual billing, price lock for 3 years. Reason: discount above 15% is offset by a longer commitment."
+  ],
+  [
+   "Draft contract for ACME-Q4 with 20% discount",
+   "CONTRACT DRAFT CTR-ACME-Q4-20 for ACME-Q4 (Acme Retail). Template: EXTENDED. Price: ₹50,00,000 less 20% = ₹40,00,000. Terms: 3-year commitment, annual billing, price lock for 3 years. Reason: discount above 15% is offset by a longer commitment."
+  ],
+  [
+   "Draft contract for ACME-Q4 with 20 % discount",
+   "CONTRACT DRAFT CTR-ACME-Q4-20 for ACME-Q4 (Acme Retail). Template: EXTENDED. Price: ₹50,00,000 less 20% = ₹40,00,000. Terms: 3-year commitment, annual billing, price lock for 3 years. Reason: discount above 15% is offset by a longer commitment."
+  ],
+  [
+   "Draft contract for ACME-Q4 with 25% discount",
+   "CONTRACT DRAFT CTR-ACME-Q4-25 for ACME-Q4 (Acme Retail). Template: EXTENDED. Price: ₹50,00,000 less 25% = ₹37,50,000. Terms: 3-year commitment, annual billing, price lock for 3 years. Reason: discount above 15% is offset by a longer commitment."
+  ],
+  [
+   "Draft contract for ACME-Q4 with 25.01% discount",
+   "CANNOT DRAFT. ACME-Q4: 25.01% discount exceeds the 25% policy maximum. Please revise the discount."
+  ],
+  [
+   "Draft contract for ACME-Q4 with 26% discount",
+   "CANNOT DRAFT. ACME-Q4: 26% discount exceeds the 25% policy maximum. Please revise the discount."
+  ],
+  [
+   "Draft contract for ACME-Q4 with 30% discount",
+   "CANNOT DRAFT. ACME-Q4: 30% discount exceeds the 25% policy maximum. Please revise the discount."
+  ],
+  [
+   "Draft contract for ACME-Q4 with 100% discount",
+   "CANNOT DRAFT. ACME-Q4: 100% discount exceeds the 25% policy maximum. Please revise the discount."
+  ],
+  [
+   "Draft contract for GLOBEX-Q4 with discount",
+   "CONTRACT DRAFT CTR-GLOBEX-Q4-0 for GLOBEX-Q4 (Globex Corp). Template: SECURED. Price: ₹20,00,000 less 0% = ₹20,00,000. Terms: Advance payment of 50%, 1-year term, no credit extension. Reason: customer is flagged high credit risk."
+  ],
+  [
+   "Draft contract for GLOBEX-Q4 with 0% discount",
+   "CONTRACT DRAFT CTR-GLOBEX-Q4-0 for GLOBEX-Q4 (Globex Corp). Template: SECURED. Price: ₹20,00,000 less 0% = ₹20,00,000. Terms: Advance payment of 50%, 1-year term, no credit extension. Reason: customer is flagged high credit risk."
+  ],
+  [
+   "Draft contract for GLOBEX-Q4 with 5% discount",
+   "CONTRACT DRAFT CTR-GLOBEX-Q4-5 for GLOBEX-Q4 (Globex Corp). Template: SECURED. Price: ₹20,00,000 less 5% = ₹19,00,000. Terms: Advance payment of 50%, 1-year term, no credit extension. Reason: customer is flagged high credit risk."
+  ],
+  [
+   "Draft contract for GLOBEX-Q4 with 10% discount",
+   "CONTRACT DRAFT CTR-GLOBEX-Q4-10 for GLOBEX-Q4 (Globex Corp). Template: SECURED. Price: ₹20,00,000 less 10% = ₹18,00,000. Terms: Advance payment of 50%, 1-year term, no credit extension. Reason: customer is flagged high credit risk."
+  ],
+  [
+   "Draft contract for GLOBEX-Q4 with 14.9% discount",
+   "CONTRACT DRAFT CTR-GLOBEX-Q4-14.9 for GLOBEX-Q4 (Globex Corp). Template: SECURED. Price: ₹20,00,000 less 14.9% = ₹17,02,000. Terms: Advance payment of 50%, 1-year term, no credit extension. Reason: customer is flagged high credit risk."
+  ],
+  [
+   "Draft contract for GLOBEX-Q4 with 15% discount",
+   "CONTRACT DRAFT CTR-GLOBEX-Q4-15 for GLOBEX-Q4 (Globex Corp). Template: SECURED. Price: ₹20,00,000 less 15% = ₹17,00,000. Terms: Advance payment of 50%, 1-year term, no credit extension. Reason: customer is flagged high credit risk."
+  ],
+  [
+   "Draft contract for GLOBEX-Q4 with 15.5% discount",
+   "CONTRACT DRAFT CTR-GLOBEX-Q4-15.5 for GLOBEX-Q4 (Globex Corp). Template: SECURED. Price: ₹20,00,000 less 15.5% = ₹16,90,000. Terms: Advance payment of 50%, 1-year term, no credit extension. Reason: customer is flagged high credit risk."
+  ],
+  [
+   "Draft contract for GLOBEX-Q4 with 20% discount",
+   "CONTRACT DRAFT CTR-GLOBEX-Q4-20 for GLOBEX-Q4 (Globex Corp). Template: SECURED. Price: ₹20,00,000 less 20% = ₹16,00,000. Terms: Advance payment of 50%, 1-year term, no credit extension. Reason: customer is flagged high credit risk."
+  ],
+  [
+   "Draft contract for GLOBEX-Q4 with 20 % discount",
+   "CONTRACT DRAFT CTR-GLOBEX-Q4-20 for GLOBEX-Q4 (Globex Corp). Template: SECURED. Price: ₹20,00,000 less 20% = ₹16,00,000. Terms: Advance payment of 50%, 1-year term, no credit extension. Reason: customer is flagged high credit risk."
+  ],
+  [
+   "Draft contract for GLOBEX-Q4 with 25% discount",
+   "CONTRACT DRAFT CTR-GLOBEX-Q4-25 for GLOBEX-Q4 (Globex Corp). Template: SECURED. Price: ₹20,00,000 less 25% = ₹15,00,000. Terms: Advance payment of 50%, 1-year term, no credit extension. Reason: customer is flagged high credit risk."
+  ],
+  [
+   "Draft contract for GLOBEX-Q4 with 25.01% discount",
+   "CANNOT DRAFT. GLOBEX-Q4: 25.01% discount exceeds the 25% policy maximum. Please revise the discount."
+  ],
+  [
+   "Draft contract for GLOBEX-Q4 with 26% discount",
+   "CANNOT DRAFT. GLOBEX-Q4: 26% discount exceeds the 25% policy maximum. Please revise the discount."
+  ],
+  [
+   "Draft contract for GLOBEX-Q4 with 30% discount",
+   "CANNOT DRAFT. GLOBEX-Q4: 30% discount exceeds the 25% policy maximum. Please revise the discount."
+  ],
+  [
+   "Draft contract for GLOBEX-Q4 with 100% discount",
+   "CANNOT DRAFT. GLOBEX-Q4: 100% discount exceeds the 25% policy maximum. Please revise the discount."
+  ],
+  [
+   "Draft contract for acme-q4 with discount",
+   "CONTRACT DRAFT CTR-ACME-Q4-0 for ACME-Q4 (Acme Retail). Template: STANDARD. Price: ₹50,00,000 less 0% = ₹50,00,000. Terms: 1-year term, Net 30 payment, standard SLA. Reason: discount within standard limits."
+  ],
+  [
+   "Draft contract for acme-q4 with 0% discount",
+   "CONTRACT DRAFT CTR-ACME-Q4-0 for ACME-Q4 (Acme Retail). Template: STANDARD. Price: ₹50,00,000 less 0% = ₹50,00,000. Terms: 1-year term, Net 30 payment, standard SLA. Reason: discount within standard limits."
+  ],
+  [
+   "Draft contract for acme-q4 with 5% discount",
+   "CONTRACT DRAFT CTR-ACME-Q4-5 for ACME-Q4 (Acme Retail). Template: STANDARD. Price: ₹50,00,000 less 5% = ₹47,50,000. Terms: 1-year term, Net 30 payment, standard SLA. Reason: discount within standard limits."
+  ],
+  [
+   "Draft contract for acme-q4 with 10% discount",
+   "CONTRACT DRAFT CTR-ACME-Q4-10 for ACME-Q4 (Acme Retail). Template: STANDARD. Price: ₹50,00,000 less 10% = ₹45,00,000. Terms: 1-year term, Net 30 payment, standard SLA. Reason: discount within standard limits."
+  ],
+  [
+   "Draft contract for acme-q4 with 14.9% discount",
+   "CONTRACT DRAFT CTR-ACME-Q4-14.9 for ACME-Q4 (Acme Retail). Template: STANDARD. Price: ₹50,00,000 less 14.9% = ₹42,55,000. Terms: 1-year term, Net 30 payment, standard SLA. Reason: discount within standard limits."
+  ],
+  [
+   "Draft contract for acme-q4 with 15% discount",
+   "CONTRACT DRAFT CTR-ACME-Q4-15 for ACME-Q4 (Acme Retail). Template: STANDARD. Price: ₹50,00,000 less 15% = ₹42,50,000. Terms: 1-year term, Net 30 payment, standard SLA. Reason: discount within standard limits."
+  ],
+  [
+   "Draft contract for acme-q4 with 15.5% discount",
+   "CONTRACT DRAFT CTR-ACME-Q4-15.5 for ACME-Q4 (Acme Retail). Template: EXTENDED. Price: ₹50,00,000 less 15.5% = ₹42,25,000. Terms: 3-year commitment, annual billing, price lock for 3 years. Reason: discount above 15% is offset by a longer commitment."
+  ],
+  [
+   "Draft contract for acme-q4 with 20% discount",
+   "CONTRACT DRAFT CTR-ACME-Q4-20 for ACME-Q4 (Acme Retail). Template: EXTENDED. Price: ₹50,00,000 less 20% = ₹40,00,000. Terms: 3-year commitment, annual billing, price lock for 3 years. Reason: discount above 15% is offset by a longer commitment."
+  ],
+  [
+   "Draft contract for acme-q4 with 20 % discount",
+   "CONTRACT DRAFT CTR-ACME-Q4-20 for ACME-Q4 (Acme Retail). Template: EXTENDED. Price: ₹50,00,000 less 20% = ₹40,00,000. Terms: 3-year commitment, annual billing, price lock for 3 years. Reason: discount above 15% is offset by a longer commitment."
+  ],
+  [
+   "Draft contract for acme-q4 with 25% discount",
+   "CONTRACT DRAFT CTR-ACME-Q4-25 for ACME-Q4 (Acme Retail). Template: EXTENDED. Price: ₹50,00,000 less 25% = ₹37,50,000. Terms: 3-year commitment, annual billing, price lock for 3 years. Reason: discount above 15% is offset by a longer commitment."
+  ],
+  [
+   "Draft contract for acme-q4 with 25.01% discount",
+   "CANNOT DRAFT. ACME-Q4: 25.01% discount exceeds the 25% policy maximum. Please revise the discount."
+  ],
+  [
+   "Draft contract for acme-q4 with 26% discount",
+   "CANNOT DRAFT. ACME-Q4: 26% discount exceeds the 25% policy maximum. Please revise the discount."
+  ],
+  [
+   "Draft contract for acme-q4 with 30% discount",
+   "CANNOT DRAFT. ACME-Q4: 30% discount exceeds the 25% policy maximum. Please revise the discount."
+  ],
+  [
+   "Draft contract for acme-q4 with 100% discount",
+   "CANNOT DRAFT. ACME-Q4: 100% discount exceeds the 25% policy maximum. Please revise the discount."
+  ],
+  [
+   "Draft contract for UNKNOWN-1 with discount",
+   "I need a deal ID to draft a contract. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Draft contract for UNKNOWN-1 with 0% discount",
+   "I need a deal ID to draft a contract. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Draft contract for UNKNOWN-1 with 5% discount",
+   "I need a deal ID to draft a contract. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Draft contract for UNKNOWN-1 with 10% discount",
+   "I need a deal ID to draft a contract. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Draft contract for UNKNOWN-1 with 14.9% discount",
+   "I need a deal ID to draft a contract. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Draft contract for UNKNOWN-1 with 15% discount",
+   "I need a deal ID to draft a contract. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Draft contract for UNKNOWN-1 with 15.5% discount",
+   "I need a deal ID to draft a contract. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Draft contract for UNKNOWN-1 with 20% discount",
+   "I need a deal ID to draft a contract. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Draft contract for UNKNOWN-1 with 20 % discount",
+   "I need a deal ID to draft a contract. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Draft contract for UNKNOWN-1 with 25% discount",
+   "I need a deal ID to draft a contract. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Draft contract for UNKNOWN-1 with 25.01% discount",
+   "I need a deal ID to draft a contract. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Draft contract for UNKNOWN-1 with 26% discount",
+   "I need a deal ID to draft a contract. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Draft contract for UNKNOWN-1 with 30% discount",
+   "I need a deal ID to draft a contract. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Draft contract for UNKNOWN-1 with 100% discount",
+   "I need a deal ID to draft a contract. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Draft contract for ACME-Q4 with 20% discount on secured terms",
+   "CONTRACT DRAFT CTR-ACME-Q4-20 for ACME-Q4 (Acme Retail). Template: SECURED. Price: ₹50,00,000 less 20% = ₹40,00,000. Terms: Advance payment of 50%, 1-year term, no credit extension. Reason: secured terms were requested."
+  ],
+  [
+   "Draft contract for ACME-Q4 with 20% discount with advance payment",
+   "CONTRACT DRAFT CTR-ACME-Q4-20 for ACME-Q4 (Acme Retail). Template: SECURED. Price: ₹50,00,000 less 20% = ₹40,00,000. Terms: Advance payment of 50%, 1-year term, no credit extension. Reason: secured terms were requested."
+  ],
+  [
+   "Draft contract for ACME-Q4 with 20% discount high risk customer",
+   "CONTRACT DRAFT CTR-ACME-Q4-20 for ACME-Q4 (Acme Retail). Template: SECURED. Price: ₹50,00,000 less 20% = ₹40,00,000. Terms: Advance payment of 50%, 1-year term, no credit extension. Reason: secured terms were requested."
+  ],
+  [
+   "Draft contract for GLOBEX-Q4 with 20% discount on secured terms",
+   "CONTRACT DRAFT CTR-GLOBEX-Q4-20 for GLOBEX-Q4 (Globex Corp). Template: SECURED. Price: ₹20,00,000 less 20% = ₹16,00,000. Terms: Advance payment of 50%, 1-year term, no credit extension. Reason: customer is flagged high credit risk."
+  ],
+  [
+   "Draft contract for GLOBEX-Q4 with 20% discount with advance payment",
+   "CONTRACT DRAFT CTR-GLOBEX-Q4-20 for GLOBEX-Q4 (Globex Corp). Template: SECURED. Price: ₹20,00,000 less 20% = ₹16,00,000. Terms: Advance payment of 50%, 1-year term, no credit extension. Reason: customer is flagged high credit risk."
+  ],
+  [
+   "Draft contract for GLOBEX-Q4 with 20% discount high risk customer",
+   "CONTRACT DRAFT CTR-GLOBEX-Q4-20 for GLOBEX-Q4 (Globex Corp). Template: SECURED. Price: ₹20,00,000 less 20% = ₹16,00,000. Terms: Advance payment of 50%, 1-year term, no credit extension. Reason: customer is flagged high credit risk."
+  ],
+  [
+   "Draft contract for acme-q4 with 20% discount on secured terms",
+   "CONTRACT DRAFT CTR-ACME-Q4-20 for ACME-Q4 (Acme Retail). Template: SECURED. Price: ₹50,00,000 less 20% = ₹40,00,000. Terms: Advance payment of 50%, 1-year term, no credit extension. Reason: secured terms were requested."
+  ],
+  [
+   "Draft contract for acme-q4 with 20% discount with advance payment",
+   "CONTRACT DRAFT CTR-ACME-Q4-20 for ACME-Q4 (Acme Retail). Template: SECURED. Price: ₹50,00,000 less 20% = ₹40,00,000. Terms: Advance payment of 50%, 1-year term, no credit extension. Reason: secured terms were requested."
+  ],
+  [
+   "Draft contract for acme-q4 with 20% discount high risk customer",
+   "CONTRACT DRAFT CTR-ACME-Q4-20 for ACME-Q4 (Acme Retail). Template: SECURED. Price: ₹50,00,000 less 20% = ₹40,00,000. Terms: Advance payment of 50%, 1-year term, no credit extension. Reason: secured terms were requested."
+  ],
+  [
+   "Draft contract for UNKNOWN-1 with 20% discount on secured terms",
+   "I need a deal ID to draft a contract. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Draft contract for UNKNOWN-1 with 20% discount with advance payment",
+   "I need a deal ID to draft a contract. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Draft contract for UNKNOWN-1 with 20% discount high risk customer",
+   "I need a deal ID to draft a contract. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "Draft contract please",
+   "I need a deal ID to draft a contract. Known deals: ACME-Q4, GLOBEX-Q4."
+  ],
+  [
+   "draft contract for globex-q4",
+   "CONTRACT DRAFT CTR-GLOBEX-Q4-0 for GLOBEX-Q4 (Globex Corp). Template: SECURED. Price: ₹20,00,000 less 0% = ₹20,00,000. Terms: Advance payment of 50%, 1-year term, no credit extension. Reason: customer is flagged high credit risk."
+  ]
+ ]
+}

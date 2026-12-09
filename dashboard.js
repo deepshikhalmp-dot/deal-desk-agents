@@ -7,6 +7,7 @@
 // that reports the real runtime environment shown in the page header.
 const path = require("path");
 const express = require("express");
+const { buildDataSources, explain } = require("./rules-summary.js");
 
 const STATIC_DIR = path.join(__dirname, "public", "dashboard");
 const startedAt = new Date().toISOString();
@@ -60,6 +61,19 @@ function mountDashboard(app) {
   router.get("/api/info", (req, res) => {
     res.set("Cache-Control", "no-store");
     res.json(runtimeInfo());
+  });
+
+  // Data Sources & Business Rules tab: sanitized summary, and one-decision explanations
+  router.get("/api/data-sources", (req, res) => {
+    res.set("Cache-Control", "no-store");
+    res.json(buildDataSources());
+  });
+
+  router.get("/api/explain", (req, res) => {
+    res.set("Cache-Control", "no-store");
+    const result = explain(req.query);
+    if (result.error) return res.status(400).json({ error: result.error });
+    res.json(result);
   });
 
   // /dashboard and /dashboard/ both serve the page (no redirect needed)

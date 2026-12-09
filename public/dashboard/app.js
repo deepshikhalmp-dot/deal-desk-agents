@@ -87,7 +87,14 @@
     card: [["rect", { x: 3, y: 5, width: 18, height: 14, rx: 2 }], ["path", { d: "M7 10h6M7 14h4M16 10h1.5M16 14h1.5" }]],
     check: [["path", { d: "M5 12.5l4.5 4.5L19 7.5" }]],
     alert: [["circle", { cx: 12, cy: 12, r: 9 }], ["path", { d: "M12 7.5v5.5M12 16.5h.01" }]],
-    clock: [["circle", { cx: 12, cy: 12, r: 9 }], ["path", { d: "M12 7v5l3.5 2" }]]
+    clock: [["circle", { cx: 12, cy: 12, r: 9 }], ["path", { d: "M12 7v5l3.5 2" }]],
+    database: [["ellipse", { cx: 12, cy: 5.5, rx: 7.5, ry: 2.8 }], ["path", { d: "M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8" }]],
+    protocol: [["path", { d: "M4 8h13l-3-3M20 16H7l3 3" }]],
+    cloud: [["path", { d: "M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.75 4.75 0 0 0 7 18.5z" }]],
+    external: [["path", { d: "M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" }]],
+    arrowDown: [["path", { d: "M12 4v15M6 13l6 6 6-6" }]],
+    arrowRight: [["path", { d: "M4 12h15M13 6l6 6-6 6" }]],
+    layers: [["path", { d: "M12 3l9 5-9 5-9-5z" }], ["path", { d: "M3 13l9 5 9-5" }]]
   };
   function icon(name, cls) {
     const svg = document.createElementNS(SVG_NS, "svg");
@@ -904,6 +911,8 @@
   }
 
   // ---------------------------------------------------------------- history + counters
+  const SOURCE_TAG = { checks: "Checks", explain: "Explain" };
+
   function addHistory(rec) {
     state.history.unshift(rec);
     if (state.history.length > HISTORY_LIMIT) state.history.length = HISTORY_LIMIT;
@@ -917,7 +926,7 @@
     state.history.forEach(rec => {
       const tr = h("tr", { tabindex: "0", dataset: { seq: rec.seq }, class: state.current?.seq === rec.seq ? "is-current" : null },
         h("td", { class: "nowrap", text: fmtTime(rec.startedAt) }),
-        h("td", { class: "nowrap" }, rec.agentName, rec.source === "checks" ? h("span", { class: "tag tag-sm", text: "Checks" }) : null),
+        h("td", { class: "nowrap" }, rec.agentName, SOURCE_TAG[rec.source] ? h("span", { class: "tag tag-sm", text: SOURCE_TAG[rec.source] }) : null),
         h("td", { class: "prompt-cell", title: rec.prompt, text: rec.prompt }),
         h("td", null, outcomePill(rec)),
         h("td", { class: "num nowrap", text: fmtMs(rec.ms) }),
@@ -952,8 +961,37 @@
     n.hidden = false;
   }
 
+  // ---------------------------------------------------------------- pages
+  // #data-sources opens the Data Sources & Business Rules page; anything else is the console.
+  const PAGE_HASH = { console: "", data: "#data-sources" };
+  function showPage(name, { updateHash = true } = {}) {
+    const page = name === "data" ? "data" : "console";
+    document.body.dataset.page = page;
+    document.querySelectorAll(".page-tab").forEach(t => {
+      const on = t.dataset.page === page;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    $("page-console").hidden = page !== "console";
+    $("page-data").hidden = page !== "data";
+    if (updateHash && location.hash !== PAGE_HASH[page]) {
+      history.replaceState(null, "", `${location.pathname}${location.search}${PAGE_HASH[page]}`);
+    }
+    document.dispatchEvent(new CustomEvent("dealdesk:page", { detail: page }));
+  }
+  const pageFromHash = () => (location.hash === "#data-sources" ? "data" : "console");
+
   // ---------------------------------------------------------------- init
   function bindEvents() {
+    document.querySelectorAll(".page-tab").forEach(t => t.addEventListener("click", () => showPage(t.dataset.page)));
+    document.querySelector(".page-tabs").addEventListener("keydown", e => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        const next = document.body.dataset.page === "data" ? "console" : "data";
+        showPage(next);
+        $(next === "data" ? "nav-data" : "nav-console").focus();
+      }
+    });
+    window.addEventListener("hashchange", () => showPage(pageFromHash(), { updateHash: false }));
     $("playground-form").addEventListener("submit", runPlayground);
     $("agent-select").addEventListener("change", () => { renderScenarios(); hidePromptError(); });
     $("prompt-input").addEventListener("input", () => { updateCharCount(); hidePromptError(); });
@@ -980,15 +1018,24 @@
     setInterval(() => { if (document.visibilityState === "visible") checkAll(); }, RECHECK_MS);
   }
 
+  // Small toolkit shared with data-sources.js (same safe DOM builder, same A2A call path)
+  window.DealDeskApp = {
+    h, clear, icon, fmtMs, copyButton, errorBox, timedFetch, executeCall,
+    agentByPath, agentsReady: null,
+    openInResults(rec) { showPage("console"); renderResult(rec); $("results").scrollIntoView({ block: "start" }); }
+  };
+
   async function init() {
     hydrateIcons(document);
     $("meta-url").textContent = location.origin;
     bindEvents();
+    showPage(pageFromHash(), { updateHash: false });
     renderEmptyResult();
     setTab("business");
     updateCharCount();
     loadInfo();
-    await discoverAgents();
+    window.DealDeskApp.agentsReady = discoverAgents();
+    await window.DealDeskApp.agentsReady;
     renderAgentGrid();
     renderPlayground();
     renderChecksPrompts();
