@@ -36,6 +36,11 @@
         <div class="meta-item"><dt>Last checked</dt><dd id="meta-checked">…</dd></div>
       </dl>
 
+      <nav class="page-tabs" role="tablist" aria-label="Dashboard pages">
+        <button class="page-tab" role="tab" id="nav-console" data-page="console" aria-controls="page-console" aria-selected="true" type="button"><span data-icon="bolt" aria-hidden="true"></span>Agent Testing Console</button>
+        <button class="page-tab" role="tab" id="nav-data" data-page="data" aria-controls="page-data" aria-selected="false" tabindex="-1" type="button"><span data-icon="database" aria-hidden="true"></span>Data Sources &amp; Business Rules</button>
+      </nav>
+
       <div class="kpi-row" aria-label="Session counters">
         <div class="kpi"><span class="kpi-label">Registered Agents</span><span class="kpi-value" id="kpi-agents">–</span><span class="kpi-sub" id="kpi-agents-sub">from service registry</span></div>
         <div class="kpi"><span class="kpi-label">Successful Tests</span><span class="kpi-value" id="kpi-success">0</span><span class="kpi-sub">this session</span></div>
@@ -47,6 +52,8 @@
 
   <main class="container">
     <div id="global-notice" class="notice" hidden></div>
+
+    <div id="page-console" class="page" role="tabpanel" aria-labelledby="nav-console">
 
     <!-- Section B: Agent Registry -->
     <section class="section" aria-labelledby="registry-title">
@@ -152,6 +159,68 @@
         <p id="history-empty" class="empty">No requests yet. Run a scenario to start the log.</p>
       </div>
     </section>
+    </div>
+
+    <!-- Data Sources & Business Rules (filled from /dashboard/api/data-sources) -->
+    <div id="page-data" class="page" role="tabpanel" aria-labelledby="nav-data" hidden>
+      <div id="ds-loading" class="loading-box"><span class="spinner" aria-hidden="true"></span><span>Loading data sources…</span></div>
+      <div id="ds-error" hidden></div>
+      <div id="ds-content" hidden>
+        <section id="ds-truth" class="truth-banner" aria-label="Source of truth"></section>
+
+        <section class="section panel" aria-labelledby="arch-title">
+          <div class="panel-head">
+            <div>
+              <h2 id="arch-title">Data Source Architecture</h2>
+              <p class="section-desc">Where each agent gets its information, and how its answers reach Agent Fabric and Salesforce.</p>
+            </div>
+            <div class="tabs" role="tablist" aria-label="Architecture view">
+              <button class="tab" role="tab" id="arch-tab-poc" data-view="poc" aria-selected="true" type="button">POC Architecture</button>
+              <button class="tab" role="tab" id="arch-tab-prod" data-view="production" aria-selected="false" tabindex="-1" type="button">Production Architecture</button>
+            </div>
+          </div>
+          <div id="arch-view" class="arch-view"></div>
+        </section>
+
+        <section class="section panel" id="ds-agents" aria-labelledby="agents-title">
+          <div class="panel-head">
+            <div>
+              <h2 id="agents-title">Agent Data Sources &amp; Rules</h2>
+              <p class="section-desc">The data each agent reads, the thresholds it applies and the rules it follows, taken from the running code.</p>
+            </div>
+            <div id="agent-tabs" class="tabs" role="tablist" aria-label="Agent"></div>
+          </div>
+          <div id="agent-detail" role="tabpanel"></div>
+        </section>
+
+        <section class="section panel" id="ds-simulator" aria-labelledby="sim-title">
+          <div class="panel-head">
+            <div>
+              <h2 id="sim-title">How Does the Agent Decide?</h2>
+              <p class="section-desc">Runs the agent's real business logic and records each rule it checks. The same request is then sent to the live A2A endpoint to confirm that the answer matches.</p>
+            </div>
+          </div>
+          <form id="sim-form" class="sim-form" novalidate>
+            <div>
+              <label class="field-label" for="sim-agent">Agent</label>
+              <select id="sim-agent" class="input"></select>
+            </div>
+            <div>
+              <label class="field-label" for="sim-deal">Deal</label>
+              <select id="sim-deal" class="input"></select>
+            </div>
+            <div id="sim-discount-wrap">
+              <label class="field-label" for="sim-discount">Requested discount %</label>
+              <input id="sim-discount" class="input" type="number" min="0" max="100" step="0.5" value="20">
+            </div>
+            <label id="sim-secured-wrap" class="check-label"><input id="sim-secured" type="checkbox"> Caller asks for secured terms</label>
+            <button id="sim-btn" class="btn btn-primary" type="submit"><span data-icon="play" aria-hidden="true"></span><span class="btn-text">Explain Decision</span></button>
+          </form>
+          <p id="sim-error" class="field-error" role="alert" hidden></p>
+          <div id="sim-result" class="sim-result" aria-live="polite"></div>
+        </section>
+      </div>
+    </div>
   </main>
 
   <footer class="app-footer container">
@@ -174,5 +243,6 @@
 
   <script src="/dashboard/dashboard-core.js"></script>
   <script src="/dashboard/app.js"></script>
+  <script src="/dashboard/data-sources.js"></script>
 </body>
 </html>
